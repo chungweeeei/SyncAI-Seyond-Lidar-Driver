@@ -117,15 +117,10 @@ install(TARGETS
 install(FILES
   launch/start.py
   launch/test.py
-  launch/start_with_rviz.py
   launch/start_with_config.py
   launch/start_sync_1.py
   launch/start_sync_2lidar.launch.py
   DESTINATION share/${PROJECT_NAME}
-)
-install(FILES
-  rviz/rviz2.rviz
-  DESTINATION share/${PROJECT_NAME}/rviz
 )
 install(FILES
   config/config.yaml

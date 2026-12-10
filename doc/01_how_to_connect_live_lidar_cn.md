@@ -4,8 +4,7 @@
 
 ```
 start.py              // 支持命令行参数
-start_with_rviz.py    // 支持命令行参数， 同时打开rviz
-start_with_config.py  // 不支持命令行参数，使用config.yaml启动，同时打开rviz
+start_with_config.py  // 不支持命令行参数，使用config.yaml启动
 ```
 
 ## 1.2 使用config.yaml连接雷达

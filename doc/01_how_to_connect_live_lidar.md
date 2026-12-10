@@ -4,8 +4,7 @@
 
 ```
 start.py              // support parameter configuration
-start_with_rviz.py    // support parameter configuration and launch rviz
-start_with_config.py  // launch use config.yaml and launch rviz
+start_with_config.py  // launch use config.yaml
 ```
 
 ## 1.2 Connect to lidar using config.yaml

@@ -14,7 +14,6 @@
 │   ├── seyond_node.cc
 │   └── seyond_test.cc
 ├── package.xml
-├── rviz                                // rviz config file
 ├── src
 │   ├── driver
 │   │   ├── driver_lidar.cc
@@ -120,5 +119,5 @@ sudo apt-get install -y  libyaml-cpp-dev
 
   ```bash
   source install/setup.bash
-  ros2 launch seyond start_with_rviz.py
+  ros2 launch seyond start.py
   ```
