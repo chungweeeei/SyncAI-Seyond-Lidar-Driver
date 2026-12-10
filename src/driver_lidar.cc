@@ -473,6 +473,13 @@ int32_t DriverLidar::inno_pc_playback_process() {
 
 int32_t DriverLidar::pcap_playback_process() {
   InputParam param;
+  // the SDK fields are fixed-size char arrays; refuse inputs that would overflow them
+  if (pcap_file_.length() >= sizeof(param.pcap_param.filename) ||
+      lidar_ip_.length() >= sizeof(param.pcap_param.lidar_ip)) {
+    inno_log_error("%s, pcap_file must be shorter than %zu characters and lidar_ip shorter than %zu",
+                   lidar_name_.c_str(), sizeof(param.pcap_param.filename), sizeof(param.pcap_param.lidar_ip));
+    return -1;
+  }
   param.pcap_param.source_type = SOURCE_PCAP;
   strncpy(param.pcap_param.filename, pcap_file_.c_str(), pcap_file_.length() + 1);
   strncpy(param.pcap_param.lidar_ip, lidar_ip_.c_str(), lidar_ip_.length() + 1);
