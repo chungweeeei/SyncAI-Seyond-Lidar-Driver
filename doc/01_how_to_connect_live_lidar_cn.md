@@ -5,7 +5,7 @@
 ```
 start.launch.py              // 支持命令行参数
 start_with_config.launch.py  // 不支持命令行参数，使用config.yaml启动
-start_sync_2lidar.launch.py  // 使用config_2.yaml启动两台雷达
+start_2lidar.launch.py       // 使用config_2.yaml启动两台雷达
 ```
 
 ## 1.2 使用config.yaml连接雷达
