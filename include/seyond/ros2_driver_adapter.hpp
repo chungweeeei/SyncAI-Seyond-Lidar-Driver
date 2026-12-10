@@ -307,9 +307,9 @@ class ROSAdapter {
 
   std::unique_ptr<seyond::msg::SeyondScan> inno_scan_msg_;
 
-  uint32_t frame_count_;
+  uint32_t frame_count_{0};
   uint32_t table_send_hz_{20};
-  uint32_t packets_width_;
+  uint32_t packets_width_{0};
 };
 
 class ROSNode {
@@ -325,7 +325,7 @@ class ROSNode {
       int32_t ret = seyond::YamlTools::parseConfig(yaml_file, lidar_configs_, common_config_);
       if (ret != 0) {
         ROS_ERROR("Parse config file failed");
-        exit(0);
+        exit(1);
       }
     } else {
       parseParams();
@@ -349,7 +349,8 @@ class ROSNode {
   }
 
   void start() {
-    for (int32_t i = 0; i < lidar_num_; i++) {
+    // start() can block for seconds on an unreachable lidar; stop connecting once shutdown is requested
+    for (int32_t i = 0; i < lidar_num_ && rclcpp::ok(); i++) {
       ros_adapters_[i]->start();
     }
   }

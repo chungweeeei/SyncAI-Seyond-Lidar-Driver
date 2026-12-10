@@ -45,6 +45,9 @@ int main(int argc, char *argv[]) {
   std::shared_ptr<ROSNode> ros_driver_ptr = std::make_shared<ROSNode>();
   ros_driver_ptr->init();
   ros_driver_ptr->start();
-  ros_driver_ptr->spin();
+  // start() blocks while connecting; a SIGINT in that window shuts rclcpp down and spin() would throw
+  if (rclcpp::ok()) {
+    ros_driver_ptr->spin();
+  }
   return 0;
 }
