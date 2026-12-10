@@ -6,10 +6,9 @@
   **directory structure**
 
 ```
-├── cfg                                 // ros1 dynamic parameters
 ├── config                              // lidar config file
 ├── doc                                 // usage document
-├── launch                              // ros1 & ros2 launch file
+├── launch                              // ros2 launch file
 ├── msg                                 // msg file
 ├── node                                // main file
 │   ├── seyond_node.cc
@@ -21,14 +20,11 @@
 │   │   ├── driver_lidar.cc
 │   │   ├── driver_lidar.h
 │   │   ├── point_types.h
-│   │   ├── ros1_driver_adapter.hpp
 │   │   ├── ros2_driver_adapter.hpp
 │   │   └── yaml_tools.hpp
 │   ├── multi_fusion                    // for multiple lidars fusion
-│   │   ├── ros1_multi_fusion.hpp
 │   │   └── ros2_multi_fusion.hpp
 │   ├── test                            // test node code
-│   │   ├── ros1_test.hpp
 │   │   └── ros2_test.hpp
 │   └── inno_sdk                        // seyond sdk
 ├── CMakeLists.txt
@@ -43,8 +39,6 @@ The following official versions are verified to support, of course **Rolling dis
 
 | Distro         | Link                               | Release data     | EOL data       |
 |:--------:      | :---------:                        | :---------:      | :---------:    |
-| melodic        |  https://wiki.ros.org/melodic      |  May 23rd, 2018  | June     2023  |
-| noetic         |  https://wiki.ros.org/noetic       |  May 23rd, 2020  | May      2025  |
 | foxy           |  https://docs.ros.org/en/foxy      |  June 5th, 2020  | June     2023  |
 | galactic       |  https://docs.ros.org/en/galactic  |  May 23rd, 2021  | December 2022  |
 | humble         |  https://docs.ros.org/en/humble    |  May 23rd, 2022  | May      2027  |
@@ -104,7 +98,7 @@ sudo apt-get install -y  libyaml-cpp-dev
 ## RUN
 
  **Compile**
-  copy /seyond_lidar_ros/ directory to your ROS/ROS2 workspace
+  copy /seyond_lidar_ros/ directory to your ROS2 workspace
   
   ```bash
   // build inno_sdk
@@ -116,15 +110,9 @@ sudo apt-get install -y  libyaml-cpp-dev
 
   ```bash
   source /opt/ros/<ROS_DISTRO>/setup.sh
-  // Ensure that the value of $ROS_VERSION is correct.
   ```
 
   ```bash
-  // for ROS
-  catkin_make install
-  ```
-  ```bash
-  // for ROS2
   colcon build
   ```
 
@@ -132,7 +120,5 @@ sudo apt-get install -y  libyaml-cpp-dev
 
   ```bash
   source install/setup.bash
-  roslaunch seyond start_with_rviz.launch
-  // or
   ros2 launch seyond start_with_rviz.py
   ```

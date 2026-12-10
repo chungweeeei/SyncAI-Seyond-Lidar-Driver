@@ -14,11 +14,6 @@
 ## 9.2 命令行设置ROI测试
 
 ```
-//for ROS
-rostopic pub /<lidar_name>_hori_roi std_msgs/Float64 "data: <hori_roi_data>"
-rostopic pub /<lidar_name>_vert_roi std_msgs/Float64 "data: <vert_roi_data>"
-
-// for ROS2
 ros2 topic pub /<lidar_name>_hori_roi std_msgs/msg/Float64 data:\ <hori_roi_data>
 ros2 topic pub /<lidar_name>_vert_roi std_msgs/msg/Float64 data:\ <vert_roi_data>
 ```

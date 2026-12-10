@@ -1,6 +1,6 @@
 # 06_how_to_use_test_node
 
-## 6.1 test.launch
+## 6.1 test.py
 
 | Parameter         | Default Value | description                        |
 | ----------------- | ------------- | ---------------------------------- |
@@ -15,21 +15,6 @@
 ## 6.2 Usage
 
 ```bash
-// ros:
-
-// print frame hz and average points per frame
-roslaunch seyond test.launch hz:=true window:=30
-
-// print frame timestamp
-roslaunch seyond test.launch stamp:=true
-
-// print the packets num (need to enable packet_mode)
-roslaunch seyond test.launch packet_size:=true
-```
-
-```bash
-// ros2:
-
 // print frame hz and average points per frame
 ros2 launch seyond test.py hz:=true window:=30
 

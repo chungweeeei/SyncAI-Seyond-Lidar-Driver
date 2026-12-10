@@ -50,13 +50,7 @@ lidars:
 
 ## 5.3 动态调整
 
-ros支持5台雷达的动态参数调整，命名为lidar1_x,…,lidar2_x,…
-
-```bash
-rosrun rqt_reconfigure rqt_reconfigure
-```
-
-ros2不限制数量，命名格式化为<lidar_name>_x,…
+不限制数量，命名格式化为<lidar_name>_x,…
 
 因此如果多台雷达需要使用该功能，需要确保参数lidar_name独立
 

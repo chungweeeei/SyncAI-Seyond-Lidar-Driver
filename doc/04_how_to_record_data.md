@@ -14,13 +14,6 @@
 ## 4.2 Record
 
 ```bash
-// ros
-// record packet bag
-rosbag record /iv_packets
-// record pointcloud
-rosbag record /iv_points
-
-// ros2
 // record packet bag
 ros2 bag record /iv_packets
 // record pointcloud
@@ -30,13 +23,6 @@ ros2 bag record /iv_points
 ## 4.3 Replay
 
 ```bash
-// ros
-// replay packet bag
-rosbag play <packet_rosbag> -l
-// enable the driver to parse packet
-roslaunch seyond start.launch replay_rosbag:=true
-
-// ros2
 // replay packet bag
 ros2 bag play <packet_rosbag> -l
 // enable the driver to parse packet

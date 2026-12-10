@@ -50,13 +50,7 @@ lidars:
 
 ## 5.3 Dynamic Adjustment
 
-ROS driver supports dynamic parameter adjustment for up to 5 lidars, named as lidar1_x, ..., lidar2_x, ...
-
-```bash
-rosrun rqt_reconfigure rqt_reconfigure
-```
-
-ROS2 driver does not limit the number of lidars and uses a formatted naming convention: <lidar_name>_x, ...
+The driver does not limit the number of lidars and uses a formatted naming convention: <lidar_name>_x, ...
 
 Therefore, if multiple lidars need to use this feature, ensure that the parameter lidar_name is unique.
 

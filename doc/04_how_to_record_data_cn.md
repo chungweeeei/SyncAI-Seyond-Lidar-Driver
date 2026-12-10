@@ -14,13 +14,6 @@
 ## 4.2 录制
 
 ```bash
-// ros
-// 录制 packet包
-rosbag record /iv_packets
-// 录制 点云
-rosbag record /iv_points
-
-// ros2
 // 录制 packet包
 ros2 bag record /iv_packets
 // 录制 点云
@@ -30,13 +23,6 @@ ros2 bag record /iv_points
 ## 4.3 回放
 
 ```bash
-// ros
-// 回放 packet包
-rosbag play <packet_rosbag> -l
-// 使用驱动解析
-roslaunch seyond start.launch replay_rosbag:=true
-
-// ros2
 // 回放 packet包
 ros2 bag play <packet_rosbag> -l
 // 使用驱动解析

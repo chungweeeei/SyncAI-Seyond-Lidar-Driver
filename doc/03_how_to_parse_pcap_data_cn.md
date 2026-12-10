@@ -38,17 +38,11 @@ lidars:
 ```
 
 ```bash
-// ros
-roslaunch seyond start_with_config.launch
-// ros2
 ros2 launch seyond start_with_config.py
 ```
 
 ## 3.3 命令行启动
 
 ```bash
-// ros
-roslaunch seyond start.launch pcap_file:=<pcap_file_path> lidar_ip:=<lidar_ip> udp_port:=<udp_port>
-// ros2
 ros2 launch seyond start.py pcap_file:=<pcap_file_path> lidar_ip:=<lidar_ip> udp_port:=<udp_port>
 ```
