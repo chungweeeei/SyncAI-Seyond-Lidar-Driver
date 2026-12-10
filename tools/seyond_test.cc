@@ -94,10 +94,10 @@ class ROSDemo {
 ROSDemo::~ROSDemo() {
   if (is_print_packet_loss_rate_) {
     total_expected_packets_count_ += last_sub_seq_ - cur_start_sub_seq_;
-    ROS_INFO(
-        "Total packet loss rate: %.5lf %% [%d/%d]",
-        1.0 - static_cast<double>(received_packets_count_) / static_cast<double>(total_expected_packets_count_ + 1),
-        received_packets_count_, total_expected_packets_count_ + 1);
+    double packet_loss_rate =
+        1.0 - static_cast<double>(received_packets_count_) / static_cast<double>(total_expected_packets_count_ + 1);
+    ROS_INFO("Total packet loss rate: %.5lf %% [%d/%d]", packet_loss_rate * 100.0, received_packets_count_,
+             total_expected_packets_count_ + 1);
   }
 }
 
@@ -175,7 +175,6 @@ void ROSDemo::printPacketSize(const seyond::msg::SeyondScan::SharedPtr &msg) {
 }
 
 void ROSDemo::printPacketLossRate(const seyond::msg::SeyondScan::SharedPtr &msg) {
-  packet_size_ += msg->size;
   for (const auto &packet : msg->packets) {
     received_packets_count_++;
     const int8_t *inno_data_pkt = reinterpret_cast<const int8_t *>(packet.data.data());
