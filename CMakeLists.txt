@@ -121,7 +121,7 @@ install(TARGETS
 install(FILES
   launch/start.launch.py
   launch/start_with_config.launch.py
-  launch/start_sync_2lidar.launch.py
+  launch/start_2lidar.launch.py
   launch/test.launch.py
   DESTINATION share/${PROJECT_NAME}
 )

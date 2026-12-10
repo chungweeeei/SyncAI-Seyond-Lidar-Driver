@@ -5,7 +5,7 @@
 ```
 start.launch.py              // support parameter configuration
 start_with_config.launch.py  // launch use config.yaml
-start_sync_2lidar.launch.py  // launch two lidars with config_2.yaml
+start_2lidar.launch.py       // launch two lidars with config_2.yaml
 ```
 
 ## 1.2 Connect to lidar using config.yaml
