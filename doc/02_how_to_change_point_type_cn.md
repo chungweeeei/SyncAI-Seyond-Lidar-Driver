@@ -31,9 +31,9 @@ set(POINT_TYPE PointXYZIT)
 
 ## 2.2 自定义结构
 
-请参考point_types.h中的定义
+请参考include/seyond/point_types.h中的定义
 
-关注并修改src/driver/下的 driver_lidar.h、driver_lidar.cc两个文件内容
+关注并修改 include/seyond/driver_lidar.h、src/driver_lidar.cc两个文件内容
 
 ```c++
 #ifdef ENABLE_XYZIT

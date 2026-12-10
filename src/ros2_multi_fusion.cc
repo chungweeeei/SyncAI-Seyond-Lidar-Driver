@@ -27,65 +27,9 @@ WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWIS
 USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 **********************************************************************************************************************/
 
-#pragma once
-#include <message_filters/subscriber.h>
-#include <message_filters/sync_policies/approximate_time.h>
-#include <message_filters/time_synchronizer.h>
-#include <pcl_conversions/pcl_conversions.h>
-
-#include <memory>
-#include <vector>
-#include <rclcpp/rclcpp.hpp>
-#include <sensor_msgs/msg/point_cloud2.hpp>
-
-#include "src/driver/point_types.h"
-#include "src/driver/driver_lidar.h"
+#include "seyond/ros2_multi_fusion.hpp"
 
 namespace seyond {
-
-using SyncPolicy2 =
-    message_filters::sync_policies::ApproximateTime<sensor_msgs::msg::PointCloud2, sensor_msgs::msg::PointCloud2>;
-using SyncPolicy3 =
-    message_filters::sync_policies::ApproximateTime<sensor_msgs::msg::PointCloud2, sensor_msgs::msg::PointCloud2,
-                                                    sensor_msgs::msg::PointCloud2>;
-using SyncPolicy4 =
-    message_filters::sync_policies::ApproximateTime<sensor_msgs::msg::PointCloud2, sensor_msgs::msg::PointCloud2,
-                                                    sensor_msgs::msg::PointCloud2, sensor_msgs::msg::PointCloud2>;
-using SyncPolicy5 =
-    message_filters::sync_policies::ApproximateTime<sensor_msgs::msg::PointCloud2, sensor_msgs::msg::PointCloud2,
-                                                    sensor_msgs::msg::PointCloud2, sensor_msgs::msg::PointCloud2,
-                                                    sensor_msgs::msg::PointCloud2>;
-class MultiFusion {
- private:
-  uint32_t lidar_num_;
-  std::shared_ptr<rclcpp::Node> node_ptr_;
-  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr fusion_frame_pub_;
-  std::vector<std::shared_ptr<message_filters::Subscriber<sensor_msgs::msg::PointCloud2>>> lidar_subs_;
-  std::shared_ptr<message_filters::Synchronizer<SyncPolicy2>> sync_2_;
-  std::shared_ptr<message_filters::Synchronizer<SyncPolicy3>> sync_3_;
-  std::shared_ptr<message_filters::Synchronizer<SyncPolicy4>> sync_4_;
-  std::shared_ptr<message_filters::Synchronizer<SyncPolicy5>> sync_5_;
-
- public:
-  explicit MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<seyond::LidarConfig> lidar_configs,
-                       seyond::CommonConfig common_config);
-  ~MultiFusion();
-
-  void callback_2(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg);
-  void callback_3(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud3_msg);
-  void callback_4(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud3_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud4_msg);
-  void callback_5(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud3_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud4_msg,
-                  const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud5_msg);
-};
 
 MultiFusion::MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<seyond::LidarConfig> lidar_configs,
                          seyond::CommonConfig common_config) {

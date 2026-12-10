@@ -36,7 +36,7 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <cmath>
 #include <iostream>
 
-#include "driver_lidar.h"
+#include "seyond/driver_lidar.h"
 
 namespace seyond {
 
