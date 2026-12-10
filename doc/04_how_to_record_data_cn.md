@@ -26,5 +26,5 @@ ros2 bag record /iv_points
 // 回放 packet包
 ros2 bag play <packet_rosbag> -l
 // 使用驱动解析
-ros2 launch seyond start.py replay_rosbag:=true
+ros2 launch seyond start.launch.py replay_rosbag:=true
 ```

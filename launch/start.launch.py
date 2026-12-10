@@ -4,12 +4,8 @@ from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch.actions import SetEnvironmentVariable
 
-# from ament_index_python.packages import get_package_share_directory
-import os
-
 
 def generate_launch_description():
-    # para_dir = os.path.join(get_package_share_directory('localizer'), 'config', 'localizer.yaml')
     return LaunchDescription(
         [
             # set log color
@@ -101,7 +97,7 @@ def generate_launch_description():
                 default_value='False',
                 description='Continue live'
             ),
-            
+
             DeclareLaunchArgument(
                 'inno_pc_file',
                 default_value='',
@@ -187,7 +183,6 @@ def generate_launch_description():
                 default_value='',
                 description='transform matrix string, if not empty, priority is higher than x/y/z/pitch/yaw/roll'
             ),
-            
 
             Node(
                 package="seyond",

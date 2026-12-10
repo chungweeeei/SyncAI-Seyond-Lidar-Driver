@@ -119,11 +119,10 @@ install(TARGETS
   DESTINATION lib/${PROJECT_NAME}
 )
 install(FILES
-  launch/start.py
-  launch/test.py
-  launch/start_with_config.py
-  launch/start_sync_1.py
+  launch/start.launch.py
+  launch/start_with_config.launch.py
   launch/start_sync_2lidar.launch.py
+  launch/test.launch.py
   DESTINATION share/${PROJECT_NAME}
 )
 install(FILES

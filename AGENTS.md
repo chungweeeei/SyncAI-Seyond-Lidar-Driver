@@ -27,7 +27,7 @@ There are no unit tests. To check a change, build it, then load every launch fil
 | `tools/seyond_test.cc` | Diagnostics node (hz, stamp, packet size), installed as `seyond_test`. Not a unit test |
 | `third_party/inno_sdk/` | **Vendored Seyond SDK. Don't edit.** Build artifacts are gitignored |
 | `config/*.yaml` | Runtime config passed via `config_path` |
-| `launch/*.py` | ROS 2 launch files |
+| `launch/*.launch.py` | ROS 2 launch files. Keep the `.launch.py` suffix |
 | `doc/` | Usage docs, English + `_cn` Chinese pairs |
 
 ## Gotchas

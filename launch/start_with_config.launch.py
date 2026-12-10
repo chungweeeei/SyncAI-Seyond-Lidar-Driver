@@ -5,9 +5,6 @@ from launch.substitutions import LaunchConfiguration
 from launch.actions import SetEnvironmentVariable
 from ament_index_python.packages import get_package_share_directory
 
-# from ament_index_python.packages import get_package_share_directory
-import os
-
 
 def generate_launch_description():
     yaml_config=get_package_share_directory('seyond')+'/config.yaml'
@@ -22,7 +19,6 @@ def generate_launch_description():
                 default_value=yaml_config,
                 description='config path'
             ),
-            
 
             Node(
                 package="seyond",

@@ -26,5 +26,5 @@ ros2 bag record /iv_points
 // replay packet bag
 ros2 bag play <packet_rosbag> -l
 // enable the driver to parse packet
-ros2 launch seyond start.py replay_rosbag:=true
+ros2 launch seyond start.launch.py replay_rosbag:=true
 ```

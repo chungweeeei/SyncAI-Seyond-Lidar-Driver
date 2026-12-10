@@ -38,11 +38,11 @@ lidars:
 ```
 
 ```bash
-ros2 launch seyond start_with_config.py
+ros2 launch seyond start_with_config.launch.py
 ```
 
 ## 3.3 Start using command line parameters
 
 ```bash
-ros2 launch seyond start.py pcap_file:=<pcap_file_path> lidar_ip:=<lidar_ip> udp_port:=<udp_port>
+ros2 launch seyond start.launch.py pcap_file:=<pcap_file_path> lidar_ip:=<lidar_ip> udp_port:=<udp_port>
 ```
