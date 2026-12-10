@@ -5,12 +5,8 @@ from launch.substitutions import LaunchConfiguration
 from launch.actions import SetEnvironmentVariable
 from ament_index_python.packages import get_package_share_directory
 
-# from ament_index_python.packages import get_package_share_directory
-import os
-
 
 def generate_launch_description():
-    rviz_config=get_package_share_directory('seyond')+'/rviz/rviz2.rviz'
     yaml_config=get_package_share_directory('seyond')+'/config_2.yaml'
 
     return LaunchDescription(
@@ -23,7 +19,6 @@ def generate_launch_description():
                 default_value=yaml_config,
                 description='config path'
             ),
-            
 
             Node(
                 package="seyond",
@@ -31,7 +26,6 @@ def generate_launch_description():
                 parameters=[
                     {'config_path': LaunchConfiguration('config_path')},
                 ],
-            ),
-            Node(namespace='rviz2', package='rviz2', executable='rviz2', arguments=['-d',rviz_config])
+            )
         ]
     )

@@ -1,6 +1,6 @@
 # 06_how_to_use_test_node_cn
 
-## 6.1 test.py文件参数
+## 6.1 test.launch.py文件参数
 
 | Parameter         | Default Value | description          |
 | ------------      | ------------- | -------------------- |
@@ -16,11 +16,11 @@
 
 ```bash
 // 输出帧率和帧平均点数
-ros2 launch seyond test.py hz:=true window:=30
+ros2 launch seyond test.launch.py hz:=true window:=30
 
 // 输出每帧的时间戳
-ros2 launch seyond test.py stamp:=true
+ros2 launch seyond test.launch.py stamp:=true
 
 // 输出每帧的packet包数量(注意，驱动侧需要开启packet_mode)
-ros2 launch seyond test.py packet_size:=true
+ros2 launch seyond test.launch.py packet_size:=true
 ```

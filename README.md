@@ -120,7 +120,7 @@ sudo apt-get install -y  libyaml-cpp-dev
 
   ```bash
   source install/setup.bash
-  ros2 launch seyond start.py
+  ros2 launch seyond start.launch.py
   ```
 
 ## Contributing

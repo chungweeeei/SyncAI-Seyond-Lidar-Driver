@@ -3,8 +3,9 @@
 ## 1.1 launch文件介绍
 
 ```
-start.py              // 支持命令行参数
-start_with_config.py  // 不支持命令行参数，使用config.yaml启动
+start.launch.py              // 支持命令行参数
+start_with_config.launch.py  // 不支持命令行参数，使用config.yaml启动
+start_sync_2lidar.launch.py  // 使用config_2.yaml启动两台雷达
 ```
 
 ## 1.2 使用config.yaml连接雷达
@@ -35,12 +36,12 @@ lidars:
 2. 启动
 
 ```bash
-ros2 launch seyond start_with_config.py
-ros2 launch seyond start.py config_path:=<config_file_path>
+ros2 launch seyond start_with_config.launch.py
+ros2 launch seyond start.launch.py config_path:=<config_file_path>
 ```
 
 ## 1.3 使用命令行参数启动（仅支持单雷达）
 
 ```bash
-ros2 launch seyond start.py lidar_ip:=172.168.1.10 udp_port:=8010
+ros2 launch seyond start.launch.py lidar_ip:=172.168.1.10 udp_port:=8010
 ```
