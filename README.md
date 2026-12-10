@@ -1,7 +1,7 @@
 # Seyond Lidar ROS Usage Document
 
 ## About the project
-  The project is based on the seyond client sdk and supports all types of lidars for seyond. After the project is started, it will monitor the UDP data of Lidar and use topic:/iv_points to publish point cloud data. This project serves as a demo for customers to refer to how to use seyond client sdk on ros.
+  The project is based on the seyond client sdk and supports all types of lidars for seyond. After the project is started, it will monitor the UDP data of Lidar and use topic:/iv_points to publish point cloud data. This package supports ROS 2 only.
 
   **directory structure**
 
@@ -26,6 +26,7 @@
 │   ├── test                            // test node code
 │   │   └── ros2_test.hpp
 │   └── inno_sdk                        // seyond sdk
+├── AGENTS.md                           // repo rules for contributors and AI agents
 ├── CMakeLists.txt
 ├── LICENSE
 └── README.md
@@ -97,11 +98,10 @@ sudo apt-get install -y  libyaml-cpp-dev
 ## RUN
 
  **Compile**
-  copy /seyond_lidar_ros/ directory to your ROS2 workspace
+  clone this repo into the `src/` of your ROS 2 workspace
   
   ```bash
-  // build inno_sdk
-  cd seyond_lidar_ros
+  // build inno_sdk (from this repo's root)
   cd src/inno_sdk/build
   ./build_unix.sh
   cd -
@@ -112,6 +112,7 @@ sudo apt-get install -y  libyaml-cpp-dev
   ```
 
   ```bash
+  // from the workspace root
   colcon build
   ```
 
@@ -121,3 +122,7 @@ sudo apt-get install -y  libyaml-cpp-dev
   source install/setup.bash
   ros2 launch seyond start.py
   ```
+
+## Contributing
+
+Follows the [SyncAI Engineering Handbook](https://github.com/Syncrobotic/SyncAI-Docs-Handbook). Repo-specific rules: [AGENTS.md](AGENTS.md).
