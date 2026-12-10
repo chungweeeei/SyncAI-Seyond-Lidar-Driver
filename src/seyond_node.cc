@@ -30,7 +30,7 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <signal.h>
 #include <memory>
 #include <rclcpp/rclcpp.hpp>
-#include "src/test/ros2_test.hpp"
+#include "seyond/ros2_driver_adapter.hpp"
 
 static void shutdown_callback(int sig) {
   rclcpp::shutdown();
@@ -42,8 +42,9 @@ int main(int argc, char *argv[]) {
 
   signal(SIGINT, shutdown_callback);
 
-  std::shared_ptr<ROSDemo> ros_driver_ptr = std::make_shared<ROSDemo>();
+  std::shared_ptr<ROSNode> ros_driver_ptr = std::make_shared<ROSNode>();
   ros_driver_ptr->init();
+  ros_driver_ptr->start();
   ros_driver_ptr->spin();
   return 0;
 }

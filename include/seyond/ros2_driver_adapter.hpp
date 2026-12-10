@@ -42,11 +42,11 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <utility>
 #include <vector>
 
-#include "driver_lidar.h"
-#include "yaml_tools.hpp"
+#include "seyond/driver_lidar.h"
+#include "seyond/yaml_tools.hpp"
 #include "seyond/msg/seyond_packet.hpp"
 #include "seyond/msg/seyond_scan.hpp"
-#include "src/multi_fusion/ros2_multi_fusion.hpp"
+#include "seyond/ros2_multi_fusion.hpp"
 
 
 #define ROS_INFO(...) RCLCPP_INFO(rclcpp::get_logger("seyond"), __VA_ARGS__)

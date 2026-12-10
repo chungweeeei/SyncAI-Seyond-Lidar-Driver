@@ -31,9 +31,9 @@ set(POINT_TYPE PointXYZIT)
 
 ## 2.2 Custom Point Type
 
-Please refer to the definitions in point_types.h.
+Please refer to the definitions in include/seyond/point_types.h.
 
-Focus on and modify the contents of the driver_lidar.h and driver_lidar.cc in the src/driver/ dir.
+Focus on and modify the contents of include/seyond/driver_lidar.h and src/driver_lidar.cc.
 
 ```c++
 #ifdef ENABLE_XYZIT

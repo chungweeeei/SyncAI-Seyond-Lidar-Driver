@@ -28,7 +28,8 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 **********************************************************************************************************************/
 
 
-#pragma once
+#include <signal.h>
+
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
 
@@ -38,7 +39,7 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <utility>
 #include <chrono>
 
-#include "src/driver/point_types.h"
+#include "seyond/point_types.h"
 #include "seyond/msg/seyond_scan.hpp"
 
 #define ROS_INFO(...) RCLCPP_INFO(rclcpp::get_logger("seyond"), __VA_ARGS__)
@@ -202,4 +203,19 @@ void ROSDemo::printPacketLossRate(const seyond::msg::SeyondScan::SharedPtr &msg)
                total_expected_packets_count_ + 1);
     }
   }
+}
+
+static void shutdown_callback(int sig) {
+  rclcpp::shutdown();
+}
+
+int main(int argc, char *argv[]) {
+  rclcpp::init(argc, argv);
+
+  signal(SIGINT, shutdown_callback);
+
+  std::shared_ptr<ROSDemo> ros_driver_ptr = std::make_shared<ROSDemo>();
+  ros_driver_ptr->init();
+  ros_driver_ptr->spin();
+  return 0;
 }

@@ -42,7 +42,7 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include <condition_variable>
 
 
-#include "point_types.h"
+#include "seyond/point_types.h"
 #include "sdk_common/inno_lidar_packet.h"
 #include "sdk_common/ring_id_converter_interface.h"
 #include "utils/inno_lidar_log.h"

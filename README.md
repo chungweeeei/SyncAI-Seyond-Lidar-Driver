@@ -8,24 +8,24 @@
 ```
 ├── config                              // lidar config file
 ├── doc                                 // usage document
+├── include
+│   └── seyond                          // headers, include as "seyond/<name>"
+│       ├── driver_lidar.h
+│       ├── point_types.h
+│       ├── ros2_driver_adapter.hpp
+│       ├── ros2_multi_fusion.hpp       // for multiple lidars fusion
+│       └── yaml_tools.hpp
 ├── launch                              // ros2 launch file
 ├── msg                                 // msg file
-├── node                                // main file
-│   ├── seyond_node.cc
-│   └── seyond_test.cc
 ├── package.xml
 ├── src
-│   ├── driver
-│   │   ├── driver_lidar.cc
-│   │   ├── driver_lidar.h
-│   │   ├── point_types.h
-│   │   ├── ros2_driver_adapter.hpp
-│   │   └── yaml_tools.hpp
-│   ├── multi_fusion                    // for multiple lidars fusion
-│   │   └── ros2_multi_fusion.hpp
-│   ├── test                            // test node code
-│   │   └── ros2_test.hpp
-│   └── inno_sdk                        // seyond sdk
+│   ├── driver_lidar.cc
+│   ├── ros2_multi_fusion.cc
+│   └── seyond_node.cc                  // driver node main
+├── third_party
+│   └── inno_sdk                        // seyond sdk (vendored)
+├── tools
+│   └── seyond_test.cc                  // test node (diagnostics tool)
 ├── AGENTS.md                           // repo rules for contributors and AI agents
 ├── CMakeLists.txt
 ├── LICENSE
@@ -102,7 +102,7 @@ sudo apt-get install -y  libyaml-cpp-dev
   
   ```bash
   // build inno_sdk (from this repo's root)
-  cd src/inno_sdk/build
+  cd third_party/inno_sdk/build
   ./build_unix.sh
   cd -
   ```

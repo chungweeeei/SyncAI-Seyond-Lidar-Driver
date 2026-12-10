@@ -13,7 +13,7 @@ endif()
 
 add_compile_options(-Ofast)
 
-set(INNO_SDK_PATH src/inno_sdk/)
+set(INNO_SDK_PATH third_party/inno_sdk/)
 
 #-------------------------------------
 # Point Type (PointXYZI, PointXYZIT)
@@ -49,19 +49,18 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   DEPENDENCIES std_msgs
 )
 
-include_directories(./)
-
 # seyond_node
 add_executable(seyond_node
-  node/seyond_node.cc
-  src/driver/driver_lidar.cc
+  src/seyond_node.cc
+  src/driver_lidar.cc
+  src/ros2_multi_fusion.cc
 )
 
 rosidl_target_interfaces(seyond_node ${PROJECT_NAME} "rosidl_typesupport_cpp")
 
 target_include_directories(seyond_node
   PRIVATE
-  src/driver
+  include
   ${INNO_SDK_PATH}
   ${INNO_SDK_PATH}/apps
   ${INNO_SDK_PATH}/src
@@ -92,10 +91,15 @@ ament_target_dependencies(seyond_node
 
 # seyond_test
 add_executable(seyond_test
-  node/seyond_test.cc
+  tools/seyond_test.cc
 )
 
 rosidl_target_interfaces(seyond_test ${PROJECT_NAME} "rosidl_typesupport_cpp")
+
+target_include_directories(seyond_test
+  PRIVATE
+  include
+)
 
 ament_target_dependencies(seyond_test
   rclcpp
