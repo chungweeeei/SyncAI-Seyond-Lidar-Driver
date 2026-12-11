@@ -35,13 +35,13 @@ lidars:
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
-      transform_enable: false                         #Transform enable
-      x: 0.0                                          #X     unit: m
-      y: 0.0                                          #Y     unit: m
-      z: 0.0                                          #Z     unit: m
-      pitch: 0.0                                      #Pitch unit: rad (-2pi, 2pi)
-      yaw: 0.0                                        #Yaw   unit: rad (-2pi, 2pi)
-      roll: 0.0                                       #Roll  unit: rad (-2pi, 2pi)
+      transform_enable: true                          #Transform enable
+      x: -0.3800                                      #X     unit: m
+      y: -0.0224                                      #Y     unit: m
+      z: 0.1211                                       #Z     unit: m
+      pitch: 0.0000                                   #Pitch unit: rad (-2pi, 2pi)
+      yaw: -3.1241                                    #Yaw   unit: rad (-2pi, 2pi)
+      roll: 3.1377                                    #Roll  unit: rad (-2pi, 2pi)
 
       transform_matrix: ''                            #Transformation matrix string
 
@@ -77,12 +77,12 @@ lidars:
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
-      transform_enable: false                         #Transform enable
-      x: 0.0                                          #X     unit: m
-      y: 0.0                                          #Y     unit: m
-      z: 0.0                                          #Z     unit: m
-      pitch: 0.0                                      #Pitch unit: rad (-2pi, 2pi)
-      yaw: 0.0                                        #Yaw   unit: rad (-2pi, 2pi)
-      roll: 0.0                                       #Roll  unit: rad (-2pi, 2pi)
+      transform_enable: true                          #Transform enable
+      x: 0.3949                                       #X     unit: m
+      y: 0.0057                                       #Y     unit: m
+      z: 0.1269                                       #Z     unit: m
+      pitch: -0.0148                                  #Pitch unit: rad (-2pi, 2pi)
+      yaw: -0.0125                                    #Yaw   unit: rad (-2pi, 2pi)
+      roll: 3.1361                                    #Roll  unit: rad (-2pi, 2pi)
 
       transform_matrix: ''                            #Transformation matrix string
