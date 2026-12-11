@@ -65,6 +65,12 @@ class MultiFusion {
   std::shared_ptr<message_filters::Synchronizer<SyncPolicy3>> sync_3_;
   std::shared_ptr<message_filters::Synchronizer<SyncPolicy4>> sync_4_;
   std::shared_ptr<message_filters::Synchronizer<SyncPolicy5>> sync_5_;
+  std::string frame_id_;
+  // Per lidar: its extrinsic, applied here only when frame_id_ is set and the driver has not applied it.
+  std::vector<Eigen::Matrix4f> transforms_;
+  std::vector<bool> apply_transform_;
+
+  void merge_and_publish(const std::vector<sensor_msgs::msg::PointCloud2::ConstSharedPtr>& clouds);
 
  public:
   explicit MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<seyond::LidarConfig> lidar_configs,

@@ -197,51 +197,48 @@ DriverLidar::~DriverLidar() {
   data_buffer.clear();
 }
 
-void DriverLidar::init_transform_matrix() {
-  if (transform_matrix_.empty()) {
-    double tmp_yaw, tmp_pitch, tmp_roll;
-    if (transform_degree_flag_ || yaw_ > (2 * M_PI) || yaw_ < -(2 * M_PI) || pitch_ > (2 * M_PI) ||
-        pitch_ < -(2 * M_PI) || roll_ > (2 * M_PI) || roll_ < -(2 * M_PI)) {
-      tmp_yaw = yaw_ * M_PI / 180;
-      tmp_pitch = pitch_ * M_PI / 180;
-      tmp_roll = roll_ * M_PI / 180;
-      inno_log_info("%s: transformation: yaw, pitch, roll in degree", lidar_name_.c_str());
-    } else {
-      tmp_yaw = yaw_;
-      tmp_pitch = pitch_;
-      tmp_roll = roll_;
-    }
-    inno_log_info("%s: transformation: x, y, z, yaw, pitch, roll: %.3f %.3f %.3f %.3f %.3f %.3f", lidar_name_.c_str(),
-                  x_, y_, z_, yaw_, pitch_, roll_);
-
-
-    Eigen::Vector3f euler_angle(tmp_yaw, tmp_pitch, tmp_roll);
-    Eigen::AngleAxisf roll_AA(euler_angle(2), Eigen::Vector3f::UnitX());
-    Eigen::AngleAxisf pitch_AA(euler_angle(1), Eigen::Vector3f::UnitY());
-    Eigen::AngleAxisf yaw_AA(euler_angle(0), Eigen::Vector3f::UnitZ());
-    Eigen::Matrix3f R = (yaw_AA * pitch_AA * roll_AA).toRotationMatrix();
-    Eigen::Vector3f t(x_, y_, z_);
-    T_2_0_.block<3, 3>(0, 0) = R;
-    T_2_0_.block<3, 1>(0, 3) = t;
-  } else {
-    std::istringstream iss(transform_matrix_);
-    std::string item;
-    std::vector<float> m_arr(16);
+Eigen::Matrix4f make_transform(const LidarConfig& config) {
+  Eigen::Matrix4f T = Eigen::Matrix4f::Identity();
+  if (!config.transform_matrix.empty()) {
+    std::istringstream iss(config.transform_matrix);
+    float m[16];
     char comma;
     for (int i = 0; i < 16; i++) {
-      iss >> m_arr[i] >> comma;
+      iss >> m[i] >> comma;
     }
-
-    T_2_0_ << m_arr[0], m_arr[1], m_arr[2], m_arr[3],
-              m_arr[4], m_arr[5], m_arr[6], m_arr[7],
-              m_arr[8], m_arr[9], m_arr[10], m_arr[11],
-              m_arr[12], m_arr[13], m_arr[14], m_arr[15];
-    inno_log_info(
-        "%s: transformation matrix:\n %.3f %.3f %.3f %.3f\n %.3f %.3f %.3f %.3f\n %.3f %.3f %.3f %.3f\n %.3f %.3f "
-        "%.3f %.3f",
-        lidar_name_.c_str(), m_arr[0], m_arr[1], m_arr[2], m_arr[3], m_arr[4], m_arr[5], m_arr[6], m_arr[7], m_arr[8],
-        m_arr[9], m_arr[10], m_arr[11], m_arr[12], m_arr[13], m_arr[14], m_arr[15]);
+    T << m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], m[12], m[13], m[14], m[15];
+    return T;
   }
+  double yaw = config.yaw, pitch = config.pitch, roll = config.roll;
+  // Angles beyond +-2pi are read as degrees, as the driver always has.
+  if (std::abs(yaw) > 2 * M_PI || std::abs(pitch) > 2 * M_PI || std::abs(roll) > 2 * M_PI) {
+    yaw *= M_PI / 180;
+    pitch *= M_PI / 180;
+    roll *= M_PI / 180;
+  }
+  T.block<3, 3>(0, 0) = (Eigen::AngleAxisf(yaw, Eigen::Vector3f::UnitZ()) *
+                         Eigen::AngleAxisf(pitch, Eigen::Vector3f::UnitY()) *
+                         Eigen::AngleAxisf(roll, Eigen::Vector3f::UnitX())).toRotationMatrix();
+  T.block<3, 1>(0, 3) = Eigen::Vector3f(config.x, config.y, config.z);
+  return T;
+}
+
+void DriverLidar::init_transform_matrix() {
+  LidarConfig config;
+  config.x = x_;
+  config.y = y_;
+  config.z = z_;
+  config.yaw = yaw_;
+  config.pitch = pitch_;
+  config.roll = roll_;
+  config.transform_matrix = transform_matrix_;
+  T_2_0_ = make_transform(config);
+  const Eigen::Matrix4f& m = T_2_0_;
+  inno_log_info(
+      "%s: transformation matrix:\n %.3f %.3f %.3f %.3f\n %.3f %.3f %.3f %.3f\n %.3f %.3f %.3f %.3f\n %.3f %.3f "
+      "%.3f %.3f",
+      lidar_name_.c_str(), m(0, 0), m(0, 1), m(0, 2), m(0, 3), m(1, 0), m(1, 1), m(1, 2), m(1, 3), m(2, 0), m(2, 1),
+      m(2, 2), m(2, 3), m(3, 0), m(3, 1), m(3, 2), m(3, 3));
 }
 
 int32_t DriverLidar::lidar_data_callback_s(int32_t handle, void *ctx, const InnoDataPacket *pkt) {
