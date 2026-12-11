@@ -140,7 +140,7 @@ sudo clockdiff -o1 172.168.1.11
 ros2 launch seyond start_2lidar.launch.py
 ```
 
-另開終端機（需先 `source`），執行以下 `check_sync.py`：
+另開終端機（需先 `source`），執行以下 `check_sync.py`。topic 在 robot 的 namespace 下，執行時帶上同一個 namespace：`python3 check_sync.py --ros-args -r __ns:=/robot01`。
 
 ```python
 # check_sync.py
@@ -153,7 +153,7 @@ class Check(Node):
     def __init__(self):
         super().__init__('lidar_sync_check')
         self.last = {}
-        for t in ('/iv_points1', '/iv_points2'):
+        for t in ('iv_points1', 'iv_points2'):
             self.create_subscription(PointCloud2, t, lambda m, t=t: self.cb(t, m), qos_profile_sensor_data)
 
     def cb(self, topic, msg):
@@ -162,7 +162,7 @@ class Check(Node):
         self.last[topic] = stamp
         line = f'{topic}: age={(now - stamp) * 1000:7.1f} ms'
         if len(self.last) == 2:
-            line += f' | 1-2 diff={(self.last["/iv_points1"] - self.last["/iv_points2"]) * 1000:7.1f} ms'
+            line += f' | 1-2 diff={(self.last["iv_points1"] - self.last["iv_points2"]) * 1000:7.1f} ms'
         print(line)
 
 rclpy.init()
