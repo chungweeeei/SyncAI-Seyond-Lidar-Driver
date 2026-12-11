@@ -74,6 +74,7 @@ struct LidarConfig {
   std::string packet_topic;
   std::string frame_topic;
   std::string imu_topic;
+  std::string imu_frame_id;  // empty: frame_id (the IMU's axes are not always the points')
 
   std::string lidar_name;
   std::string lidar_ip;

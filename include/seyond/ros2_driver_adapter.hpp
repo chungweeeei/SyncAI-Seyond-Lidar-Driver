@@ -221,7 +221,8 @@ class ROSAdapter {
 
   void publishImu(const std::vector<float> imu_data, uint64_t imu_ts_ns) {
     sensor_msgs::msg::Imu imu_msg;
-    imu_msg.header.frame_id = lidar_config_.frame_id;
+    imu_msg.header.frame_id =
+        lidar_config_.imu_frame_id.empty() ? lidar_config_.frame_id : lidar_config_.imu_frame_id;
     imu_msg.header.stamp.sec = imu_ts_ns / 1000000000;
     imu_msg.header.stamp.nanosec = imu_ts_ns % 1000000000;
 
@@ -379,6 +380,7 @@ class ROSNode {
     node_ptr_->get_parameter_or<bool>("enable_falcon_ring", lidar_config.enable_falcon_ring, false);
     node_ptr_->get_parameter_or<bool>("enable_imu_msg", lidar_config.enable_imu_msg, false);
     node_ptr_->get_parameter_or<std::string>("imu_topic", lidar_config.imu_topic, "/iv_imu");
+    node_ptr_->get_parameter_or<std::string>("imu_frame_id", lidar_config.imu_frame_id, "");
 
     node_ptr_->get_parameter_or<bool>("continue_live", lidar_config.continue_live, false);
 

@@ -25,15 +25,16 @@ def read_robot_id(config_path):
     return robot_id
 
 
-def static_tf(parent, lidar):
+def static_tf(parent, lidar, child=None, key=''):
+    """parent -> child (the lidar's frame_id) from the lidar's <key>x .. <key>roll."""
     # shortcut: x/y/z + yaw/pitch/roll in rad only; a transform_matrix extrinsic would need converting here.
-    if lidar.get('transform_matrix'):
+    if not key and lidar.get('transform_matrix'):
         raise RuntimeError(f"{lidar['lidar_name']}: transform_matrix is not supported for its static TF")
-    args = [a for k in ('x', 'y', 'z', 'yaw', 'pitch', 'roll') for a in (f'--{k}', str(lidar.get(k, 0.0)))]
+    args = [a for k in ('x', 'y', 'z', 'yaw', 'pitch', 'roll') for a in (f'--{k}', str(lidar.get(key + k, 0.0)))]
     return Node(
         package='tf2_ros', executable='static_transform_publisher',
-        name=f"{lidar['lidar_name']}_tf",
-        arguments=args + ['--frame-id', parent, '--child-frame-id', lidar['frame_id']])
+        name=f"{lidar['lidar_name']}_{key}tf",
+        arguments=args + ['--frame-id', parent, '--child-frame-id', child or lidar['frame_id']])
 
 
 def launch_setup(context):
@@ -58,6 +59,10 @@ def launch_setup(context):
         # carries the same extrinsic for anyone reading the lidar's own topic.
         if fusion_frame and not lidar.get('transform_enable', False):
             static_tfs.append(static_tf(fusion_frame, lidar))
+        # The IMU in its own frame when its axes are not the points'.
+        if lidar.get('enable_imu_msg', False) and lidar.get('imu_frame_id'):
+            lidar['imu_frame_id'] = prefix(lidar['imu_frame_id'])
+            static_tfs.append(static_tf(lidar['frame_id'], lidar, child=lidar['imu_frame_id'], key='imu_'))
     out_dir = os.path.join(tempfile.gettempdir(), 'syncai_seyond', robot_id)
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, os.path.basename(config_path))
