@@ -93,6 +93,11 @@ def generate_launch_description():
                 description='enable IMU message, default false'
             ),
             DeclareLaunchArgument(
+                'imu_topic',
+                default_value='/iv_imu',
+                description='IMU topic, default /iv_imu'
+            ),
+            DeclareLaunchArgument(
                 'continue_live',
                 default_value='False',
                 description='Continue live'
@@ -204,6 +209,7 @@ def generate_launch_description():
                     {'multiple_return': LaunchConfiguration('multiple_return')},
                     {'enable_falcon_ring': LaunchConfiguration('enable_falcon_ring')},
                     {'enable_imu_msg': LaunchConfiguration('enable_imu_msg')},
+                    {'imu_topic': LaunchConfiguration('imu_topic')},
                     {'continue_live': LaunchConfiguration('continue_live')},
                     {'inno_pc_file': LaunchConfiguration('inno_pc_file')},
                     {'pcap_file': LaunchConfiguration('pcap_file')},

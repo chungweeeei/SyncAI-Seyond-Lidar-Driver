@@ -86,7 +86,7 @@ class ROSAdapter {
     }
 
     if (lidar_config_.enable_imu_msg) {
-      inno_imu_pub_ = node_ptr_->create_publisher<sensor_msgs::msg::Imu>("/iv_imu", qos);
+      inno_imu_pub_ = node_ptr_->create_publisher<sensor_msgs::msg::Imu>(lidar_config_.imu_topic, qos);
       driver_ptr_->register_publish_imu_callback(
           std::bind(&ROSAdapter::publishImu, this, std::placeholders::_1, std::placeholders::_2));
     }
@@ -378,6 +378,7 @@ class ROSNode {
     node_ptr_->get_parameter_or<int32_t>("multiple_return", lidar_config.multiple_return, 1);
     node_ptr_->get_parameter_or<bool>("enable_falcon_ring", lidar_config.enable_falcon_ring, false);
     node_ptr_->get_parameter_or<bool>("enable_imu_msg", lidar_config.enable_imu_msg, false);
+    node_ptr_->get_parameter_or<std::string>("imu_topic", lidar_config.imu_topic, "/iv_imu");
 
     node_ptr_->get_parameter_or<bool>("continue_live", lidar_config.continue_live, false);
 

@@ -20,6 +20,7 @@ lidars:
       multiple_return: 1                              #Multiple return
       enable_falcon_ring: false                       #Enable falcon ring_id calculation
       enable_imu_msg: true                            #Enable imu message
+      imu_topic: /iv_imu1                             #Imu topic, unique per lidar
 
       continue_live: false                            #Continue live
 
@@ -61,6 +62,7 @@ lidars:
       multiple_return: 1                              #Multiple return
       enable_falcon_ring: false                       #Enable falcon ring_id calculation
       enable_imu_msg: false                           #Enable imu message
+      imu_topic: /iv_imu2                             #Imu topic, unique per lidar
 
       continue_live: false                            #Continue live
 

@@ -72,6 +72,7 @@ struct LidarConfig {
   std::string frame_id;
   std::string packet_topic;
   std::string frame_topic;
+  std::string imu_topic;
 
   std::string lidar_name;
   std::string lidar_ip;
