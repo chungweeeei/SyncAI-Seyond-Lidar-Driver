@@ -45,6 +45,12 @@ MultiFusion::MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<sey
     return;
   }
 
+  frame_id_ = common_config.fusion_frame_id;
+  for (const auto& config : lidar_configs) {
+    transforms_.push_back(make_transform(config));
+    apply_transform_.push_back(!frame_id_.empty() && !config.transform_enable);
+  }
+
   lidar_subs_.resize(lidar_num_);
   for (uint32_t i = 0; i < lidar_num_; ++i) {
     lidar_subs_[i] = std::make_shared<message_filters::Subscriber<sensor_msgs::msg::PointCloud2>>(
@@ -82,55 +88,40 @@ MultiFusion::MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<sey
 MultiFusion::~MultiFusion() {
 }
 
-void MultiFusion::callback_2(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
-                             const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg) {
-  pcl::PointCloud<SeyondPoint> merged_cloud, cloud1, cloud2;
-  pcl::fromROSMsg(*cloud1_msg, cloud1);
-  pcl::fromROSMsg(*cloud2_msg, cloud2);
-
-  merged_cloud += cloud1;
-  merged_cloud += cloud2;
+void MultiFusion::merge_and_publish(const std::vector<sensor_msgs::msg::PointCloud2::ConstSharedPtr>& clouds) {
+  pcl::PointCloud<SeyondPoint> merged_cloud, cloud;
+  for (size_t i = 0; i < clouds.size(); ++i) {
+    pcl::fromROSMsg(*clouds[i], cloud);
+    if (apply_transform_[i]) {
+      pcl::transformPointCloud(cloud, cloud, transforms_[i]);
+    }
+    merged_cloud += cloud;
+  }
   sensor_msgs::msg::PointCloud2 merged_cloud_msg;
   pcl::toROSMsg(merged_cloud, merged_cloud_msg);
-  merged_cloud_msg.header = cloud1_msg->header;
+  merged_cloud_msg.header = clouds[0]->header;
+  if (!frame_id_.empty()) {
+    merged_cloud_msg.header.frame_id = frame_id_;
+  }
   fusion_frame_pub_->publish(merged_cloud_msg);
+}
+
+void MultiFusion::callback_2(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
+                             const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg) {
+  merge_and_publish({cloud1_msg, cloud2_msg});
 }
 
 void MultiFusion::callback_3(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
                              const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg,
                              const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud3_msg) {
-  pcl::PointCloud<SeyondPoint> merged_cloud, cloud1, cloud2, cloud3;
-  pcl::fromROSMsg(*cloud1_msg, cloud1);
-  pcl::fromROSMsg(*cloud2_msg, cloud2);
-  pcl::fromROSMsg(*cloud3_msg, cloud3);
-
-  merged_cloud += cloud1;
-  merged_cloud += cloud2;
-  merged_cloud += cloud3;
-  sensor_msgs::msg::PointCloud2 merged_cloud_msg;
-  pcl::toROSMsg(merged_cloud, merged_cloud_msg);
-  merged_cloud_msg.header = cloud1_msg->header;
-  fusion_frame_pub_->publish(merged_cloud_msg);
+  merge_and_publish({cloud1_msg, cloud2_msg, cloud3_msg});
 }
 
 void MultiFusion::callback_4(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
                              const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud2_msg,
                              const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud3_msg,
                              const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud4_msg) {
-  pcl::PointCloud<SeyondPoint> merged_cloud, cloud1, cloud2, cloud3, cloud4;
-  pcl::fromROSMsg(*cloud1_msg, cloud1);
-  pcl::fromROSMsg(*cloud2_msg, cloud2);
-  pcl::fromROSMsg(*cloud3_msg, cloud3);
-  pcl::fromROSMsg(*cloud4_msg, cloud4);
-
-  merged_cloud += cloud1;
-  merged_cloud += cloud2;
-  merged_cloud += cloud3;
-  merged_cloud += cloud4;
-  sensor_msgs::msg::PointCloud2 merged_cloud_msg;
-  pcl::toROSMsg(merged_cloud, merged_cloud_msg);
-  merged_cloud_msg.header = cloud1_msg->header;
-  fusion_frame_pub_->publish(merged_cloud_msg);
+  merge_and_publish({cloud1_msg, cloud2_msg, cloud3_msg, cloud4_msg});
 }
 
 void MultiFusion::callback_5(const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud1_msg,
@@ -138,22 +129,7 @@ void MultiFusion::callback_5(const sensor_msgs::msg::PointCloud2::ConstSharedPtr
                              const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud3_msg,
                              const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud4_msg,
                              const sensor_msgs::msg::PointCloud2::ConstSharedPtr& cloud5_msg) {
-  pcl::PointCloud<SeyondPoint> merged_cloud, cloud1, cloud2, cloud3, cloud4, cloud5;
-  pcl::fromROSMsg(*cloud1_msg, cloud1);
-  pcl::fromROSMsg(*cloud2_msg, cloud2);
-  pcl::fromROSMsg(*cloud3_msg, cloud3);
-  pcl::fromROSMsg(*cloud4_msg, cloud4);
-  pcl::fromROSMsg(*cloud5_msg, cloud5);
-
-  merged_cloud += cloud1;
-  merged_cloud += cloud2;
-  merged_cloud += cloud3;
-  merged_cloud += cloud4;
-  merged_cloud += cloud5;
-  sensor_msgs::msg::PointCloud2 merged_cloud_msg;
-  pcl::toROSMsg(merged_cloud, merged_cloud_msg);
-  merged_cloud_msg.header = cloud1_msg->header;
-  fusion_frame_pub_->publish(merged_cloud_msg);
+  merge_and_publish({cloud1_msg, cloud2_msg, cloud3_msg, cloud4_msg, cloud5_msg});
 }
 
 }  // namespace seyond

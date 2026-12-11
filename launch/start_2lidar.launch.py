@@ -25,6 +25,17 @@ def read_robot_id(config_path):
     return robot_id
 
 
+def static_tf(parent, lidar):
+    # shortcut: x/y/z + yaw/pitch/roll in rad only; a transform_matrix extrinsic would need converting here.
+    if lidar.get('transform_matrix'):
+        raise RuntimeError(f"{lidar['lidar_name']}: transform_matrix is not supported for its static TF")
+    args = [a for k in ('x', 'y', 'z', 'yaw', 'pitch', 'roll') for a in (f'--{k}', str(lidar.get(k, 0.0)))]
+    return Node(
+        package='tf2_ros', executable='static_transform_publisher',
+        name=f"{lidar['lidar_name']}_tf",
+        arguments=args + ['--frame-id', parent, '--child-frame-id', lidar['frame_id']])
+
+
 def launch_setup(context):
     config_path = LaunchConfiguration('config_path').perform(context)
     robot_id = LaunchConfiguration('robot_id').perform(context) or read_robot_id(
@@ -34,9 +45,19 @@ def launch_setup(context):
     # not namespace) are prefixed with robot_id in a generated copy of it.
     with open(config_path) as f:
         config = yaml.safe_load(f)
+    prefix = lambda frame: f"{robot_id}/{frame.lstrip('/')}"
+    common = config['common']
+    fusion_frame = common.get('fusion_frame_id') or ''
+    if fusion_frame:
+        common['fusion_frame_id'] = fusion_frame = prefix(fusion_frame)
+    static_tfs = []
     for entry in config['lidars']:
         lidar = entry['lidar']
-        lidar['frame_id'] = f"{robot_id}/{lidar['frame_id'].lstrip('/')}"
+        lidar['frame_id'] = prefix(lidar['frame_id'])
+        # The fusion moves this cloud into fusion_frame with the extrinsic, so TF
+        # carries the same extrinsic for anyone reading the lidar's own topic.
+        if fusion_frame and not lidar.get('transform_enable', False):
+            static_tfs.append(static_tf(fusion_frame, lidar))
     out_dir = os.path.join(tempfile.gettempdir(), 'syncai_seyond', robot_id)
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, os.path.basename(config_path))
@@ -44,7 +65,7 @@ def launch_setup(context):
         yaml.safe_dump(config, f, sort_keys=False)
 
     # Topics in the YAML are relative, so they land under /<robot_id>/.
-    return [Node(
+    return static_tfs + [Node(
         package='seyond',
         executable='seyond_node',
         namespace=robot_id,

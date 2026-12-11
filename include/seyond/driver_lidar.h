@@ -60,6 +60,7 @@ struct CommonConfig {
   std::string log_level;
   bool fusion_enable;
   std::string fusion_topic;
+  std::string fusion_frame_id;  // empty: fused cloud keeps the first lidar's header
 };
 
 struct LidarConfig {
@@ -104,6 +105,9 @@ struct LidarConfig {
   double roll;
   std::string transform_matrix;
 };
+
+// The lidar's extrinsic (transform_matrix, else R = Rz(yaw) Ry(pitch) Rx(roll) and x/y/z).
+Eigen::Matrix4f make_transform(const LidarConfig& config);
 
 struct TransformParam {
   double x;

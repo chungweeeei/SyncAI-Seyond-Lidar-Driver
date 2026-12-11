@@ -2,6 +2,7 @@ common:
   log_level: info                                     #Log level: info, warn, error
   fusion_enable: true                                 #Multi-lidar fusion enable
   fusion_topic: iv_points_fusion                      #Multi-lidar fusion topic
+  fusion_frame_id: lidar_link                         #Fused cloud's frame; each lidar's x..roll is its extrinsic to it
 lidars:
   - lidar:
       replay_rosbag: false                            #Replay rosbag
@@ -35,7 +36,7 @@ lidars:
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
-      transform_enable: true                          #Transform enable
+      transform_enable: false                         #Transform enable
       x: -0.3800                                      #X     unit: m
       y: -0.0224                                      #Y     unit: m
       z: 0.1211                                       #Z     unit: m
@@ -77,7 +78,7 @@ lidars:
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
-      transform_enable: true                          #Transform enable
+      transform_enable: false                         #Transform enable
       x: 0.3949                                       #X     unit: m
       y: 0.0057                                       #Y     unit: m
       z: 0.1269                                       #Z     unit: m

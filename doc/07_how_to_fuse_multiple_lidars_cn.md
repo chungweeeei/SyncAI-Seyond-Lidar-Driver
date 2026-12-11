@@ -6,6 +6,8 @@
 
 **fusion_topic**: 融合发布topic
 
+**fusion_frame_id**: 融合点云的 frame（可选）。设置后，每个激光雷达的 `x`/`y`/`z`/`yaw`/`pitch`/`roll`（或 `transform_matrix`）即为其相对该 frame 的外参：融合时把 `transform_enable` 为 false 的点云先转换到该 frame 再合并，各激光雷达自己的 topic 仍保持其 `frame_id`。`start_2lidar.launch.py` 同时把外参发布为静态 TF（`fusion_frame_id` → 各激光雷达的 `frame_id`）。留空时点云直接合并，融合点云沿用第一个激光雷达的 header。
+
 注意：使用该功能需要确保所有激光雷达时间同步
 
 ## 7.2 config.yaml
