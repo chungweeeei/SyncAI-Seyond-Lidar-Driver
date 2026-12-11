@@ -76,6 +76,7 @@ sudo apt-get install -y  libyaml-cpp-dev
 | enable_falcon_ring |  false        |  enable falcon ring_id calculation   |
 | enable_imu_msg     |  false        |  enable imu message publish   |
 | imu_topic          |  /iv_imu      |  imu topic, must be unique per lidar   |
+| imu_frame_id       |  ""           |  the IMU message's frame; empty = frame_id. `start_2lidar.launch.py` publishes frame_id -> imu_frame_id from `imu_x` .. `imu_roll` (the IMU's axes are not always the points') |
 | continue_live      |  false        |  fatal error encountered, restart driver   |
 | inno_pc_file       |  ""           |  path of inno_pc file   |
 | pcap_file          |  ""           |  path of path playback pcapfile   |

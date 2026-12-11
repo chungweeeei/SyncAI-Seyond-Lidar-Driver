@@ -22,6 +22,16 @@ lidars:
       enable_falcon_ring: false                       #Enable falcon ring_id calculation
       enable_imu_msg: true                            #Enable imu message
       imu_topic: iv_imu1                              #Imu topic, unique per lidar
+      imu_frame_id: seyond1_imu                       #Imu frame; empty = frame_id
+      # The IMU's axes in frame_id, for start_2lidar.launch.py's static TF: this
+      # model's IMU is its point frame turned pi about x (motion test, 2026-12-11).
+      # The IMU's offset inside the lidar is not known.
+      imu_x: 0.0                                      #X     unit: m
+      imu_y: 0.0                                      #Y     unit: m
+      imu_z: 0.0                                      #Z     unit: m
+      imu_roll: 3.14159265                            #Roll  unit: rad
+      imu_pitch: 0.0                                  #Pitch unit: rad
+      imu_yaw: 0.0                                    #Yaw   unit: rad
 
       continue_live: false                            #Continue live
 
@@ -32,7 +42,7 @@ lidars:
       file_rewind: 0                                  #File rewind
 
       max_range: 2000.0                               #Max range, unit: m
-      min_range: 0.1                                  #Min range, unit: m
+      min_range: 0.5                                  #Min range, unit: m; the robot's own body is within it
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
@@ -64,6 +74,16 @@ lidars:
       enable_falcon_ring: false                       #Enable falcon ring_id calculation
       enable_imu_msg: true                            #Enable imu message
       imu_topic: iv_imu2                              #Imu topic, unique per lidar
+      imu_frame_id: seyond2_imu                       #Imu frame; empty = frame_id
+      # The IMU's axes in frame_id, for start_2lidar.launch.py's static TF: this
+      # model's IMU is its point frame turned pi about x (motion test, 2026-12-11).
+      # The IMU's offset inside the lidar is not known.
+      imu_x: 0.0                                      #X     unit: m
+      imu_y: 0.0                                      #Y     unit: m
+      imu_z: 0.0                                      #Z     unit: m
+      imu_roll: 3.14159265                            #Roll  unit: rad
+      imu_pitch: 0.0                                  #Pitch unit: rad
+      imu_yaw: 0.0                                    #Yaw   unit: rad
 
       continue_live: false                            #Continue live
 
@@ -74,7 +94,7 @@ lidars:
       file_rewind: 0                                  #File rewind
 
       max_range: 2000.0                               #Max range, unit: m
-      min_range: 0.1                                  #Min range, unit: m
+      min_range: 0.5                                  #Min range, unit: m; the robot's own body is within it
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 

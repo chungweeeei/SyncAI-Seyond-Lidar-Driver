@@ -86,6 +86,7 @@ class YamlTools {
         tmp_config.enable_falcon_ring = lidar_config["lidar"]["enable_falcon_ring"].as<bool>(false);
         tmp_config.enable_imu_msg = lidar_config["lidar"]["enable_imu_msg"].as<bool>(false);
         tmp_config.imu_topic = lidar_config["lidar"]["imu_topic"].as<std::string>("/iv_imu");
+        tmp_config.imu_frame_id = lidar_config["lidar"]["imu_frame_id"].as<std::string>("");
 
         tmp_config.continue_live = lidar_config["lidar"]["continue_live"].as<bool>(false);
 
