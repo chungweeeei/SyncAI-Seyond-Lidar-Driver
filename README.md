@@ -75,6 +75,7 @@ sudo apt-get install -y  libyaml-cpp-dev
 | multiple_return    |  1            |  lidar detection echo mode   |
 | enable_falcon_ring |  false        |  enable falcon ring_id calculation   |
 | enable_imu_msg     |  false        |  enable imu message publish   |
+| imu_topic          |  /iv_imu      |  imu topic, must be unique per lidar   |
 | continue_live      |  false        |  fatal error encountered, restart driver   |
 | inno_pc_file       |  ""           |  path of inno_pc file   |
 | pcap_file          |  ""           |  path of path playback pcapfile   |
