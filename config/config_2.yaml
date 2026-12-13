@@ -25,13 +25,15 @@ lidars:
       imu_frame_id: seyond1_imu                       #Imu frame; empty = frame_id
       # The IMU's axes in frame_id, for start_2lidar.launch.py's static TF: this
       # model's IMU is its point frame turned pi about x (motion test, 2026-12-11).
-      # The IMU's offset inside the lidar is not known.
+      # The IMU's offset inside the lidar is not known. imu_pitch / imu_roll
+      # undo this lidar's pitch / roll below, so lidar_link -> seyond1_imu stays
+      # what the Workspace's Point-LIO r_il is: change the two together.
       imu_x: 0.0                                      #X     unit: m
       imu_y: 0.0                                      #Y     unit: m
       imu_z: 0.0                                      #Z     unit: m
-      imu_roll: 3.14159265                            #Roll  unit: rad
-      imu_pitch: 0.0                                  #Pitch unit: rad
-      imu_yaw: 0.0                                    #Yaw   unit: rad
+      imu_roll: 3.1421                                #Roll  unit: rad
+      imu_pitch: 0.0109                               #Pitch unit: rad
+      imu_yaw: 0.0001                                 #Yaw   unit: rad
 
       continue_live: false                            #Continue live
 
@@ -47,12 +49,14 @@ lidars:
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
       transform_enable: false                         #Transform enable
+      # pitch / roll: the floor normal on this lidar's own IMU gravity, standing
+      # (robot01, two bags 2026-12-11, agreeing to 0.15 deg). seyond2 is registered to it.
       x: -0.3800                                      #X     unit: m
       y: -0.0224                                      #Y     unit: m
       z: 0.1211                                       #Z     unit: m
-      pitch: 0.0000                                   #Pitch unit: rad (-2pi, 2pi)
-      yaw: -3.1241                                    #Yaw   unit: rad (-2pi, 2pi)
-      roll: 3.1377                                    #Roll  unit: rad (-2pi, 2pi)
+      pitch: 0.0109                                   #Pitch unit: rad (-2pi, 2pi)
+      yaw: -3.1240                                    #Yaw   unit: rad (-2pi, 2pi)
+      roll: 3.1372                                    #Roll  unit: rad (-2pi, 2pi)
 
       transform_matrix: ''                            #Transformation matrix string
 
@@ -99,11 +103,13 @@ lidars:
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
       transform_enable: false                         #Transform enable
-      x: 0.3949                                       #X     unit: m
-      y: 0.0057                                       #Y     unit: m
-      z: 0.1269                                       #Z     unit: m
-      pitch: -0.0148                                  #Pitch unit: rad (-2pi, 2pi)
-      yaw: -0.0125                                    #Yaw   unit: rad (-2pi, 2pi)
-      roll: 3.1361                                    #Roll  unit: rad (-2pi, 2pi)
+      # All six registered onto a map of seyond1's points (robot01, 2026-12-11): x is
+      # ~0.1 m short of the earlier calibration's, which a tape measure should confirm.
+      x: 0.2981                                       #X     unit: m
+      y: -0.0144                                      #Y     unit: m
+      z: 0.1362                                       #Z     unit: m
+      pitch: -0.0008                                  #Pitch unit: rad (-2pi, 2pi)
+      yaw: -0.0041                                    #Yaw   unit: rad (-2pi, 2pi)
+      roll: 3.1531                                    #Roll  unit: rad (-2pi, 2pi)
 
       transform_matrix: ''                            #Transformation matrix string
