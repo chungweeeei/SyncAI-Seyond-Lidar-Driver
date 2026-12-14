@@ -105,10 +105,13 @@ lidars:
       transform_enable: false                         #Transform enable
       # All six registered onto a map of seyond1's points (robot01, 2026-12-11): x is
       # ~0.1 m short of the earlier calibration's, which a tape measure should confirm.
+      # pitch is then set by the map's flatness, not the registration: this lidar's
+      # floor and walls disagree by ~0.6 deg, and Point-LIO's map slope follows its
+      # pitch about 2:1 (it writes the map ahead of the robot).
       x: 0.2981                                       #X     unit: m
       y: -0.0144                                      #Y     unit: m
       z: 0.1362                                       #Z     unit: m
-      pitch: -0.0008                                  #Pitch unit: rad (-2pi, 2pi)
+      pitch: -0.0042                                  #Pitch unit: rad (-2pi, 2pi)
       yaw: -0.0041                                    #Yaw   unit: rad (-2pi, 2pi)
       roll: 3.1531                                    #Roll  unit: rad (-2pi, 2pi)
 
