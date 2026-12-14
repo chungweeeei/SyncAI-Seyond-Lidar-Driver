@@ -155,6 +155,7 @@ DriverLidar::DriverLidar(const LidarConfig& lidar_config) {
 
   max_range_ = lidar_config.max_range;
   min_range_ = lidar_config.min_range;
+  min_intensity_ = lidar_config.min_intensity;
   name_value_pairs_ = lidar_config.name_value_pairs;
   coordinate_mode_ = lidar_config.coordinate_mode;
 
@@ -623,6 +624,9 @@ void DriverLidar::point_xyz_data_parse(bool is_use_refl, uint32_t point_num, Poi
           is_use_refl ? static_cast<float>(point_ptr->reflectance) : static_cast<float>(point_ptr->intensity);
     } else if constexpr (std::is_same<PointType, const InnoXyzPoint *>::value) {
       point.intensity = static_cast<float>(point_ptr->refl);
+    }
+    if (point.intensity < min_intensity_) {
+      continue;
     }
 #ifdef ENABLE_XYZIT
     if constexpr (std::is_same<PointType, const InnoEnXyzPoint *>::value) {

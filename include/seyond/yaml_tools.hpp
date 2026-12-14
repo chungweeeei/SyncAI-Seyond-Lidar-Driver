@@ -98,6 +98,7 @@ class YamlTools {
 
         tmp_config.max_range = lidar_config["lidar"]["max_range"].as<double>(2000.0);
         tmp_config.min_range = lidar_config["lidar"]["min_range"].as<double>(0.1);
+        tmp_config.min_intensity = lidar_config["lidar"]["min_intensity"].as<double>(0.0);
         tmp_config.name_value_pairs = lidar_config["lidar"]["name_value_pairs"].as<std::string>("");
         tmp_config.coordinate_mode = lidar_config["lidar"]["coordinate_mode"].as<int32_t>(3);
 
@@ -144,6 +145,7 @@ class YamlTools {
       "\tfile_rewind: %d\n"
       "\tmax_range: %f\n"
       "\tmin_range: %f\n"
+      "\tmin_intensity: %f\n"
       "\tname_value_pairs: %s\n"
       "\tcoordinate_mode: %d\n"
       "\ttransform_enable: %d\n"
@@ -163,7 +165,7 @@ class YamlTools {
       lidar_config.inno_pc_file.c_str(),
       lidar_config.pcap_file.c_str(), lidar_config.hv_table_file.c_str(),
       lidar_config.packet_rate, lidar_config.file_rewind, lidar_config.max_range,
-      lidar_config.min_range, lidar_config.name_value_pairs.c_str(), lidar_config.coordinate_mode,
+      lidar_config.min_range, lidar_config.min_intensity, lidar_config.name_value_pairs.c_str(), lidar_config.coordinate_mode,
       lidar_config.transform_enable, lidar_config.x, lidar_config.y, lidar_config.z, lidar_config.pitch,
       lidar_config.yaw, lidar_config.roll, lidar_config.transform_matrix.c_str());
     }

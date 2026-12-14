@@ -45,6 +45,7 @@ lidars:
 
       max_range: 2000.0                               #Max range, unit: m
       min_range: 0.5                                  #Min range, unit: m; the robot's own body is within it
+      min_intensity: 1.0                              #Points under it are dropped; 0 = off. Intensity-0 ghosts 0.5-1 m out at the lidar's height read as an obstacle
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
@@ -99,6 +100,7 @@ lidars:
 
       max_range: 2000.0                               #Max range, unit: m
       min_range: 0.5                                  #Min range, unit: m; the robot's own body is within it
+      min_intensity: 1.0                              #Points under it are dropped; 0 = off. Intensity-0 ghosts 0.5-1 m out at the lidar's height read as an obstacle
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 

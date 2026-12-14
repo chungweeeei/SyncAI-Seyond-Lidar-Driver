@@ -94,6 +94,8 @@ struct LidarConfig {
 
   double max_range;
   double min_range;
+  // Points under this intensity are not published (0 = off): returns of intensity 0 are not real.
+  double min_intensity;
   std::string name_value_pairs;
   int32_t coordinate_mode;
 
@@ -202,6 +204,7 @@ class DriverLidar {
   int32_t udp_port_;
   double max_range_;
   double min_range_;
+  double min_intensity_;
   std::string name_value_pairs_;
 
   // status
