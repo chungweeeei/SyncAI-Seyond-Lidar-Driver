@@ -1,5 +1,5 @@
 common:
-  log_level: info                                     #Log level: info, warn, error
+  log_level: error                                    #Log level: info, warn, error; error: the lidars' PTP / subframe warnings flood the bringup log
   fusion_enable: true                                 #Multi-lidar fusion enable
   fusion_topic: iv_points_fusion                      #Multi-lidar fusion topic
   fusion_frame_id: lidar_link                         #Fused cloud's frame; each lidar's x..roll is its extrinsic to it
