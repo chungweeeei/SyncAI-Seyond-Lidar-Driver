@@ -73,7 +73,7 @@ lidars:
       lidar_name: seyond2                             #Lidar name, unique per lidar
       lidar_ip: 172.168.1.11                          #Lidar ip
       port: 8010                                      #Lidar port
-      udp_port: 0                                     #Udp port; 0 = the lidar's own (8010: both share 239.0.0.91, filtered by ip)
+      udp_port: 0                                     #Udp port; 0 = the lidar's own: unicast to the host on 8011 (its PCS_ENV); unicast needs a port per lidar
       reflectance_mode: true                          #Reflectance mode
       multiple_return: 1                              #Multiple return
       enable_falcon_ring: false                       #Enable falcon ring_id calculation
