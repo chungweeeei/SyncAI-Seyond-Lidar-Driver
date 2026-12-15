@@ -393,6 +393,8 @@ class ROSNode {
     node_ptr_->get_parameter_or<double>("max_range", lidar_config.max_range, 2000.0);  // unit: meter
     node_ptr_->get_parameter_or<double>("min_range", lidar_config.min_range, 0.1);     // unit: meter
     node_ptr_->get_parameter_or<double>("min_intensity", lidar_config.min_intensity, 0.0);
+    node_ptr_->get_parameter_or<double>("range_offset", lidar_config.range_offset, 0.0);            // unit: meter
+    node_ptr_->get_parameter_or<double>("range_offset_near", lidar_config.range_offset_near, 0.0);  // unit: m*m
     node_ptr_->get_parameter_or<std::string>("name_value_pairs", lidar_config.name_value_pairs, "");
     node_ptr_->get_parameter_or<int32_t>("coordinate_mode", lidar_config.coordinate_mode, 3);
 

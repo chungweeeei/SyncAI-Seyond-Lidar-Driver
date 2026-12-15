@@ -96,6 +96,10 @@ struct LidarConfig {
   double min_range;
   // Points under this intensity are not published (0 = off): returns of intensity 0 are not real.
   double min_intensity;
+  // A range is read too long by range_offset + range_offset_near / range (m, m*m; 0 = off):
+  // the lidar's own error, so each unit has its values and its extrinsic is fitted with them.
+  double range_offset;
+  double range_offset_near;
   std::string name_value_pairs;
   int32_t coordinate_mode;
 
@@ -205,6 +209,8 @@ class DriverLidar {
   double max_range_;
   double min_range_;
   double min_intensity_;
+  double range_offset_;
+  double range_offset_near_;
   std::string name_value_pairs_;
 
   // status

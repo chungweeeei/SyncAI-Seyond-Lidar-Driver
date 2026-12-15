@@ -86,6 +86,8 @@ sudo apt-get install -y  libyaml-cpp-dev
 | max_range          |  2000         |  display point maximum distance   |
 | min_range          |  0.1          |  display point minimum distance   |
 | min_intensity      |  0.0          |  points with a lower intensity are dropped; 0 = off (intensity-0 returns are not real)   |
+| range_offset       |  0.0          |  every range is read too long by this (m): the point is moved back along its ray; 0 = off. Per unit, and the extrinsic is fitted with it   |
+| range_offset_near  |  0.0          |  a further `range_offset_near / range` (m*m) too long: the part that fades with distance; 0 = off   |
 | name_value_pairs   |  ""           |  some settings of lidar are consistent with the usage of inno_pc_client   |
 | coordinate_mode    |  3            |  convert the xyz direction of a point cloud, x/y/z, 0:up/right/forward 3:forward/left/up  |
 | transform_enable   |  false        |  transform enable   |

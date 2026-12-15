@@ -46,6 +46,14 @@ namespace seyond {
 
 std::function<void(int, const char*, const char*)> DriverLidar::ros_log_cb_s_ = nullptr;
 
+// The range a lidar that reads `offset + offset_near / range` too long should have reported.
+static constexpr double corrected_range(double range, double offset, double offset_near) {
+  return range - offset - offset_near / range;
+}
+static_assert(corrected_range(2.0, 0.0, 0.0) == 2.0, "no offset leaves the range alone");
+static_assert(corrected_range(2.0, 0.03, 0.05) > 1.9449 && corrected_range(2.0, 0.03, 0.05) < 1.9451,
+              "2 m read 3 cm + 5 cm.m / 2 m = 5.5 cm too long");
+
 static void coordinate_transfer(SeyondPoint *point, int32_t coordinate_mode, float x, float y, float z) {
   switch (coordinate_mode) {
     case 0:
@@ -156,6 +164,8 @@ DriverLidar::DriverLidar(const LidarConfig& lidar_config) {
   max_range_ = lidar_config.max_range;
   min_range_ = lidar_config.min_range;
   min_intensity_ = lidar_config.min_intensity;
+  range_offset_ = lidar_config.range_offset;
+  range_offset_near_ = lidar_config.range_offset_near;
   name_value_pairs_ = lidar_config.name_value_pairs;
   coordinate_mode_ = lidar_config.coordinate_mode;
 
@@ -646,7 +656,23 @@ void DriverLidar::point_xyz_data_parse(bool is_use_refl, uint32_t point_num, Poi
     point.is_2nd_return = point_ptr->is_2nd_return;
     point.timestamp = point_ptr->ts_10us / ten_us_in_second_c + current_ts_start_;
 #endif
-    coordinate_transfer(&point, coordinate_mode_, point_ptr->x, point_ptr->y, point_ptr->z);
+    float x = point_ptr->x, y = point_ptr->y, z = point_ptr->z;
+    if (range_offset_ != 0.0 || range_offset_near_ != 0.0) {
+      // Back along the ray, in the lidar's own frame: before coordinate_mode and the extrinsic.
+      const double range = point_ptr->radius;
+      if (range <= 0.0) {
+        continue;
+      }
+      const double corrected = corrected_range(range, range_offset_, range_offset_near_);
+      if (corrected <= 0.0) {
+        continue;
+      }
+      const float scale = static_cast<float>(corrected / range);
+      x *= scale;
+      y *= scale;
+      z *= scale;
+    }
+    coordinate_transfer(&point, coordinate_mode_, x, y, z);
     pcl_pc_ptr->points.push_back(point);
     ++pcl_pc_ptr->width;
     pcl_pc_ptr->height = 1;
@@ -734,6 +760,12 @@ void DriverLidar::input_parameter_check() {
 
   if (min_range_ > 550.0) {
     inno_log_error("%s, The minimum range is greater than the lidar effective distance", lidar_name_.c_str());
+  }
+
+  if ((range_offset_ != 0.0 || range_offset_near_ != 0.0) &&
+      (min_range_ <= 0.0 || corrected_range(min_range_, range_offset_, range_offset_near_) <= 0.0)) {
+    inno_log_error("%s, range_offset %.3f m + range_offset_near %.3f m*m / range leaves no range at min_range %.2f m: "
+                   "points that close are dropped", lidar_name_.c_str(), range_offset_, range_offset_near_, min_range_);
   }
 
   if (!(packet_mode_) && replay_rosbag_flag_) {
