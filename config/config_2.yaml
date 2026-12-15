@@ -25,14 +25,15 @@ lidars:
       imu_frame_id: seyond1_imu                       #Imu frame; empty = frame_id
       # The IMU's axes in frame_id, for start_2lidar.launch.py's static TF: this
       # model's IMU is its point frame turned pi about x (motion test, 2026-12-11).
-      # The IMU's offset inside the lidar is not known. imu_pitch / imu_roll
-      # undo this lidar's pitch / roll below, so lidar_link -> seyond1_imu stays
-      # what the Workspace's Point-LIO r_il is: change the two together.
+      # The IMU's offset inside the lidar is not known. imu_roll / imu_pitch /
+      # imu_yaw make lidar_link -> seyond1_imu the transpose of the Workspace's
+      # Point-LIO r_il (m20/seyond.yaml): a change of this lidar's pitch / roll
+      # below, or of r_il, changes them.
       imu_x: 0.0                                      #X     unit: m
       imu_y: 0.0                                      #Y     unit: m
       imu_z: 0.0                                      #Z     unit: m
-      imu_roll: 3.1421                                #Roll  unit: rad
-      imu_pitch: 0.0109                               #Pitch unit: rad
+      imu_roll: 3.1432                                #Roll  unit: rad
+      imu_pitch: 0.0023                               #Pitch unit: rad
       imu_yaw: 0.0001                                 #Yaw   unit: rad
 
       continue_live: false                            #Continue live
@@ -46,12 +47,18 @@ lidars:
       max_range: 2000.0                               #Max range, unit: m
       min_range: 0.5                                  #Min range, unit: m; the robot's own body is within it
       min_intensity: 1.0                              #Points under it are dropped; 0 = off. Intensity-0 ghosts 0.5-1 m out at the lidar's height read as an obstacle
+      # This unit reads long, more so up close: 8.0 cm at 1 m and 3.6 cm at 3 m
+      # against a tape (robot01, 2026-12-15). The Workspace's Point-LIO r_il
+      # (m20/seyond.yaml) is fitted on the corrected cloud: change the two together.
+      range_offset: 0.012                             #Range read too long by this, unit: m; 0 = off
+      range_offset_near: 0.074                        #and by this / range, unit: m*m; 0 = off
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
       transform_enable: false                         #Transform enable
       # pitch / roll: the floor normal on this lidar's own IMU gravity, standing
-      # (robot01, two bags 2026-12-11, agreeing to 0.15 deg). seyond2 is registered to it.
+      # (robot01, two bags 2026-12-11, agreeing to 0.15 deg). seyond2's floor is
+      # laid on this one's.
       x: -0.3800                                      #X     unit: m
       y: -0.0224                                      #Y     unit: m
       z: 0.1211                                       #Z     unit: m
@@ -101,19 +108,23 @@ lidars:
       max_range: 2000.0                               #Max range, unit: m
       min_range: 0.5                                  #Min range, unit: m; the robot's own body is within it
       min_intensity: 1.0                              #Points under it are dropped; 0 = off. Intensity-0 ghosts 0.5-1 m out at the lidar's height read as an obstacle
+      # This unit reads long, more so up close: 9.5 cm at 1 m and 6.4 cm at 3 m
+      # against a tape (robot01, 2026-12-15). range_offset is 1.6 cm under the
+      # tape's: a car-park route closed in height with 2.6-3.8 cm, not with 4.6.
+      # x..roll below are for the corrected cloud: change the two together.
+      range_offset: 0.030                             #Range read too long by this, unit: m; 0 = off
+      range_offset_near: 0.053                        #and by this / range, unit: m*m; 0 = off
       name_value_pairs: ''                            #Extra string config
       coordinate_mode: 3                              #Coordinate mode, x/y/z, 0:up/right/forward 3:forward/left/up
 
       transform_enable: false                         #Transform enable
-      # All six registered onto a map of seyond1's points (robot01, 2026-12-11): x is
-      # ~0.1 m short of the earlier calibration's, which a tape measure should confirm.
-      # pitch is then set by the map's flatness, not the registration: this lidar's
-      # floor and walls disagree by ~0.6 deg, and Point-LIO's map slope follows its
-      # pitch about 2:1 (it writes the map ahead of the robot).
-      x: 0.2981                                       #X     unit: m
+      # On the range-corrected cloud (robot01, 2026-12-15): x from the tape
+      # (0.75 m between the two lidars), pitch / z lay this lidar's floor on
+      # seyond1's. y / yaw / roll are the 2026-12-11 registration's, not refitted.
+      x: 0.3681                                       #X     unit: m
       y: -0.0144                                      #Y     unit: m
-      z: 0.1362                                       #Z     unit: m
-      pitch: -0.0042                                  #Pitch unit: rad (-2pi, 2pi)
+      z: 0.1304                                       #Z     unit: m
+      pitch: -0.0096                                  #Pitch unit: rad (-2pi, 2pi)
       yaw: -0.0041                                    #Yaw   unit: rad (-2pi, 2pi)
       roll: 3.1531                                    #Roll  unit: rad (-2pi, 2pi)
 
