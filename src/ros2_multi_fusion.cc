@@ -29,6 +29,8 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "seyond/ros2_multi_fusion.hpp"
 
+#include <algorithm>
+
 namespace seyond {
 
 MultiFusion::MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<seyond::LidarConfig> lidar_configs,
@@ -46,6 +48,10 @@ MultiFusion::MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<sey
   }
 
   frame_id_ = common_config.fusion_frame_id;
+  if (common_config.fusion_stride < 1) {
+    RCLCPP_WARN(node_ptr_->get_logger(), "fusion_stride 0 is not valid, keeping every point (1)");
+  }
+  stride_ = std::max<uint32_t>(common_config.fusion_stride, 1);
   for (const auto& config : lidar_configs) {
     transforms_.push_back(make_transform(config));
     apply_transform_.push_back(!frame_id_.empty() && !config.transform_enable);
@@ -96,6 +102,15 @@ void MultiFusion::merge_and_publish(const std::vector<sensor_msgs::msg::PointClo
       pcl::transformPointCloud(cloud, cloud, transforms_[i]);
     }
     merged_cloud += cloud;
+  }
+  if (stride_ > 1) {
+    // By the index in the merged cloud, not per lidar: a consumer's own decimation of the full
+    // cloud (Point-LIO's lidar_filter_num) then keeps the same points as stride * the rest.
+    size_t kept = 0;
+    for (size_t i = 0; i < merged_cloud.size(); i += stride_) {
+      merged_cloud.points[kept++] = merged_cloud.points[i];
+    }
+    merged_cloud.resize(kept);
   }
   sensor_msgs::msg::PointCloud2 merged_cloud_msg;
   pcl::toROSMsg(merged_cloud, merged_cloud_msg);

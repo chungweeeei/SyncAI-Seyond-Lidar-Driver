@@ -8,6 +8,8 @@
 
 **fusion_frame_id**: frame of the fused cloud (optional). When set, each lidar's `x`/`y`/`z`/`yaw`/`pitch`/`roll` (or `transform_matrix`) is read as its extrinsic to this frame: the fusion moves every cloud whose `transform_enable` is false into it before merging, so each lidar's own topic stays in its own `frame_id`. `start_2lidar.launch.py` also publishes the extrinsics as static TFs (`fusion_frame_id` → each lidar's `frame_id`). When empty, clouds are merged as they are and the fused cloud keeps the first lidar's header.
 
+**fusion_stride**: the fused cloud keeps every n-th point of the merged cloud (default 4; 1 = every point). Each lidar's own topic is not decimated.
+
 Note: Using this function requires ensuring that all LiDARs are time-synchronized.
 
 ## 7.2 config.yaml

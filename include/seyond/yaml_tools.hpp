@@ -65,6 +65,7 @@ class YamlTools {
     common_config.fusion_enable = config_["common"]["fusion_enable"].as<bool>(false);
     common_config.fusion_topic = config_["common"]["fusion_topic"].as<std::string>("/iv_points_fusion");
     common_config.fusion_frame_id = config_["common"]["fusion_frame_id"].as<std::string>("");
+    common_config.fusion_stride = config_["common"]["fusion_stride"].as<uint32_t>(4);
 
     if (config_["lidars"]) {
       for (auto lidar_config : config_["lidars"]) {
