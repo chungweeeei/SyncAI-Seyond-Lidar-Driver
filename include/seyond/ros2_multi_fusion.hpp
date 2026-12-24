@@ -66,6 +66,7 @@ class MultiFusion {
   std::shared_ptr<message_filters::Synchronizer<SyncPolicy4>> sync_4_;
   std::shared_ptr<message_filters::Synchronizer<SyncPolicy5>> sync_5_;
   std::string frame_id_;
+  uint32_t stride_{1};
   // Per lidar: its extrinsic, applied here only when frame_id_ is set and the driver has not applied it.
   std::vector<Eigen::Matrix4f> transforms_;
   std::vector<bool> apply_transform_;

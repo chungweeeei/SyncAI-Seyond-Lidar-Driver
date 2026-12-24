@@ -61,6 +61,7 @@ struct CommonConfig {
   bool fusion_enable;
   std::string fusion_topic;
   std::string fusion_frame_id;  // empty: fused cloud keeps the first lidar's header
+  uint32_t fusion_stride{4};    // the fused cloud keeps every n-th point; 1 = all
 };
 
 struct LidarConfig {

@@ -3,6 +3,10 @@ common:
   fusion_enable: true                                 #Multi-lidar fusion enable
   fusion_topic: iv_points_fusion                      #Multi-lidar fusion topic
   fusion_frame_id: lidar_link                         #Fused cloud's frame; each lidar's x..roll is its extrinsic to it
+  # The fused cloud keeps every n-th point; 1 = all (~86 k a scan). Change it
+  # together with the Workspace's Point-LIO m20/seyond.yaml: stride x
+  # lidar_filter_num = 20, stride x dense_filter_num = 4.
+  fusion_stride: 4                                    #Fused cloud decimation; iv_points1 / iv_points2 stay whole
 lidars:
   - lidar:
       replay_rosbag: false                            #Replay rosbag
