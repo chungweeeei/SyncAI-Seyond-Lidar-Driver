@@ -326,12 +326,17 @@ void DriverLidar::stop_lidar() {
   if (check_datacallback_thread_.joinable()) {
     check_datacallback_thread_.join();
   }
+  close_lidar();
+}
+
+void DriverLidar::close_lidar() {
   if (lidar_handle_ > 0) {
     (void)inno_lidar_stop(lidar_handle_);
     (void)inno_lidar_close(lidar_handle_);
   }
   current_frame_id_ = -1;
   lidar_handle_ = -1;
+  pcl_pc_ptr->clear();  // a half-received frame must not leak into the first one after a reconnect
 }
 
 int32_t DriverLidar::lidar_set_roi(double horz_angle, double vert_angle) {
@@ -774,20 +779,25 @@ void DriverLidar::input_parameter_check() {
   }
 }
 
+void DriverLidar::connect_lidar() {
+  bool started = false;
+  do {
+    fatal_error_ = false;
+    started = (lidar_handle_ > 0 || setup_lidar()) && inno_lidar_start(lidar_handle_) == 0;
+    if (!started) {
+      inno_log_error("%s, inno_lidar_start failed!", lidar_name_.c_str());
+      if (continue_live_) {
+        close_lidar();  // reopened by the next try: setup_lidar()'s settings do not reach an offline lidar
+      }
+      std::unique_lock<std::mutex> lock(running_mutex_);
+      running_cv_.wait_for(lock, std::chrono::seconds(10), [this] { return !is_running_; });
+    }
+  } while (!started && continue_live_ && is_running_);
+}
+
 void DriverLidar::start_check_datacallback_thread() {
   check_datacallback_thread_ = std::thread([&]() {
-    // connect to lidar
-    int32_t start_val = -1;
-    do {
-      start_val = inno_lidar_start(lidar_handle_);
-      if (start_val != 0) {
-        inno_log_error("%s, inno_lidar_start failed!", lidar_name_.c_str());
-        {
-          std::unique_lock<std::mutex> lock(running_mutex_);
-          running_cv_.wait_for(lock, std::chrono::seconds(10), [this] { return !is_running_; });
-        }
-      }
-    } while (start_val != 0 && continue_live_ && is_running_);
+    connect_lidar();
 
     // check if the lidar is alive
     while (is_running_) {
@@ -801,10 +811,10 @@ void DriverLidar::start_check_datacallback_thread() {
       }
       // fatal error, reconnect
       if (fatal_error_ && continue_live_) {
-        fatal_error_ = false;
-        stop_lidar();
-        start_lidar();
-        break;
+        // not stop_lidar(): it joins this thread
+        close_lidar();
+        connect_lidar();
+        continue;
       }
       {
         std::unique_lock<std::mutex> lock(running_mutex_);

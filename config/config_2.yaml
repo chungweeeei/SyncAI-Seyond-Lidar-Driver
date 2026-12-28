@@ -40,7 +40,7 @@ lidars:
       imu_pitch: 0.0023                               #Pitch unit: rad
       imu_yaw: 0.0001                                 #Yaw   unit: rad
 
-      continue_live: false                            #Continue live
+      continue_live: true                             #Retry a failed start, reconnect after a fatal error
 
       inno_pc_file: ''                                #Inno pc file
       pcap_file: ''                                   #Pcap file
@@ -101,7 +101,7 @@ lidars:
       imu_pitch: 0.0                                  #Pitch unit: rad
       imu_yaw: 0.0                                    #Yaw   unit: rad
 
-      continue_live: false                            #Continue live
+      continue_live: true                             #Retry a failed start, reconnect after a fatal error
 
       inno_pc_file: ''                                #Inno pc file
       pcap_file: ''                                   #Pcap file
