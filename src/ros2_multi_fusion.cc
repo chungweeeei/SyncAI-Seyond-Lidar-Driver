@@ -33,6 +33,18 @@ USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 namespace seyond {
 
+// ApproximateTime holds a matched pair until the next message proves no closer match can come: a
+// whole sweep (~100 ms) on every fused cloud. Told how far apart one lidar's clouds are at least, it
+// publishes the pair as soon as it is in. Must stay under a sweep and over twice the lidars' offset.
+static const rclcpp::Duration kMinCloudInterval = rclcpp::Duration::from_seconds(0.05);
+
+template <typename Sync>
+static void set_min_cloud_interval(Sync& sync, uint32_t lidar_num) {
+  for (uint32_t i = 0; i < lidar_num; ++i) {
+    sync.setInterMessageLowerBound(i, kMinCloudInterval);
+  }
+}
+
 MultiFusion::MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<seyond::LidarConfig> lidar_configs,
                          seyond::CommonConfig common_config) {
   node_ptr_ = node_ptr;
@@ -67,24 +79,28 @@ MultiFusion::MultiFusion(std::shared_ptr<rclcpp::Node> node_ptr, std::vector<sey
     case 2:
       sync_2_ = std::make_shared<message_filters::Synchronizer<SyncPolicy2>>(SyncPolicy2(20), *lidar_subs_[0],
                                                                            *lidar_subs_[1]);
+      set_min_cloud_interval(*sync_2_, lidar_num_);
       sync_2_->registerCallback(
           std::bind(&MultiFusion::callback_2, this, std::placeholders::_1, std::placeholders::_2));
       break;
     case 3:
       sync_3_ = std::make_shared<message_filters::Synchronizer<SyncPolicy3>>(SyncPolicy3(20), *lidar_subs_[0],
                                                                             *lidar_subs_[1], *lidar_subs_[2]);
+      set_min_cloud_interval(*sync_3_, lidar_num_);
       sync_3_->registerCallback(std::bind(&MultiFusion::callback_3, this, std::placeholders::_1, std::placeholders::_2,
                                          std::placeholders::_3));
       break;
     case 4:
       sync_4_ = std::make_shared<message_filters::Synchronizer<SyncPolicy4>>(
           SyncPolicy4(20), *lidar_subs_[0], *lidar_subs_[1], *lidar_subs_[2], *lidar_subs_[3]);
+      set_min_cloud_interval(*sync_4_, lidar_num_);
       sync_4_->registerCallback(std::bind(&MultiFusion::callback_4, this, std::placeholders::_1, std::placeholders::_2,
                                          std::placeholders::_3, std::placeholders::_4));
       break;
     case 5:
       sync_5_ = std::make_shared<message_filters::Synchronizer<SyncPolicy5>>(
           SyncPolicy5(20), *lidar_subs_[0], *lidar_subs_[1], *lidar_subs_[2], *lidar_subs_[3], *lidar_subs_[4]);
+      set_min_cloud_interval(*sync_5_, lidar_num_);
       sync_5_->registerCallback(std::bind(&MultiFusion::callback_5, this, std::placeholders::_1, std::placeholders::_2,
                                          std::placeholders::_3, std::placeholders::_4, std::placeholders::_5));
       break;
