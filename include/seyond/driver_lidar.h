@@ -171,6 +171,8 @@ class DriverLidar {
   int32_t lidar_parameter_set();
   void input_parameter_check();
   bool setup_lidar();
+  void close_lidar();
+  void connect_lidar();
   int32_t lidar_live_process();
   int32_t pcap_playback_process();
   int32_t inno_pc_playback_process();
@@ -215,14 +217,14 @@ class DriverLidar {
   std::string name_value_pairs_;
 
   // status
-  bool is_running_{false};
+  std::atomic_bool is_running_{false};
   std::thread check_datacallback_thread_;
   std::condition_variable running_cv_;
   std::mutex running_mutex_;
   std::atomic_bool is_receive_data_{false};
   int32_t lidar_handle_{-1};
   bool continue_live_{false};
-  bool fatal_error_{false};
+  std::atomic_bool fatal_error_{false};
   int64_t current_frame_id_{-1};
   std::vector<uint8_t> data_buffer;
   int32_t coordinate_mode_;
